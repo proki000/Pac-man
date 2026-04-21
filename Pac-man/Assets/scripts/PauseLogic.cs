@@ -34,7 +34,7 @@ public class PauseLogic : MonoBehaviour
         isPaused = false;
         AudioListener.pause = false;  // resume the music
         pauseMenu.SetActive(false);   // hide the pause menu
-        Time.timeScale = 1f;          // resume the flow of time
+        GameSettings.ApplySystemSettings(forceTimeScale: true);  // resume the flow of time
     }
 
 

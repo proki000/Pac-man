@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
 using Random = System.Random;
 
@@ -238,7 +237,7 @@ public class GhostLogic : MonoBehaviour
     {
         // returns the time until the end of the fright mode
         int level = Mathf.Clamp(levelLogic.Level, 0, frightDuration.Length - 1);
-        return frightDuration[level] - frightTimer; 
+        return frightDuration[level] * GameSettings.FrightDurationMultiplier - frightTimer;
     }
 
     void SetFrightMode()
@@ -350,7 +349,7 @@ public class GhostLogic : MonoBehaviour
             int level = Mathf.Clamp(levelLogic.Level, 0, frightDuration.Length - 1);
 
             frightTimer += Time.deltaTime;
-            if (frightTimer >= frightDuration[level])  
+            if (frightTimer >= frightDuration[level] * GameSettings.FrightDurationMultiplier)
             {
                 DisableFrightMode();  // disable the mode if it has ended
             }

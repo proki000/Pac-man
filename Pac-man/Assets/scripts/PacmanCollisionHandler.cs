@@ -44,6 +44,7 @@ public class PacmanCollisionHandler : MonoBehaviour
                 {
                     case GhostMove.GhostMode.Chase:  // if the ghost isn't frightened or dead he kill pacman
                     case GhostMove.GhostMode.Scatter:
+                        if (GameSettings.Invincible) return;
                         levelLogic.PacmanDied();     
                         return;
                     case GhostMove.GhostMode.Fright: // if the ghost is frightened, pacman eats him

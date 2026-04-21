@@ -123,6 +123,12 @@ public class PacmanMove : MonoBehaviour
     {
         // looks at player's key presses and returns the direction he wants to go next
 
+        Vector2 touchDirection = GameSettings.TouchDirection;
+        if (touchDirection.x > 0.4f) return Direction.Right;
+        if (touchDirection.x < -0.4f) return Direction.Left;
+        if (touchDirection.y > 0.4f) return Direction.Up;
+        if (touchDirection.y < -0.4f) return Direction.Down;
+
         float dirX = Input.GetAxisRaw("Horizontal");
         float dirY = Input.GetAxisRaw("Vertical");
 

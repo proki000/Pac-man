@@ -52,7 +52,7 @@ public class MovementManager : MonoBehaviour
         else  // levels 20+
             relativeSpeed = pacmanFinalSpeed;
 
-        return maxSpeed * relativeSpeed;
+        return maxSpeed * relativeSpeed * GameSettings.PacmanSpeedMultiplier;
     }
 
     public float GhostSpeed(GhostMove ghost, bool isAtHome)
@@ -79,6 +79,6 @@ public class MovementManager : MonoBehaviour
         else     // the normal speed  
             relativeSpeed = ghostNormalSpeed[Mathf.Clamp(level.Level, 0, ghostNormalSpeed.Length - 1)];
 
-        return maxSpeed * relativeSpeed;
+        return maxSpeed * relativeSpeed * GameSettings.GhostSpeedMultiplier;
     }
 }

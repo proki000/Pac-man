@@ -28,6 +28,7 @@ public class LevelLogic : MonoBehaviour
 
     private void Start()
     {
+        GameSettings.Load();
         mapManager = GetComponent<MapManager>();
         ghosts = GetComponent<GhostLogic>();
         fruit = GetComponent<FruitLogic>();
@@ -40,6 +41,7 @@ public class LevelLogic : MonoBehaviour
         highScoreLogic = GameObject.FindGameObjectWithTag("highscore").GetComponent<HighScoreLogic>();
         messageBox = GameObject.FindGameObjectWithTag("message").GetComponent<MessageLogic>();
         audioPlayer = GameObject.FindGameObjectWithTag("audio").GetComponent<AudioLogic>();
+        pacmanLives = GameSettings.StartingLives;
     }
 
 

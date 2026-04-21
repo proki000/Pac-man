@@ -25,6 +25,12 @@ public class LevelEndAnimator : MonoBehaviour
 
     void PlayEndAnimation()
     {
+        if (GameSettings.ReduceFlashing)
+        {
+            StopEndAnimation();
+            return;
+        }
+
         animator.Play(endLevelAnimation);  // play the animation
         Invoke(nameof(StopEndAnimation), endAnimationDuration);  // turn the maze blue again after it ends
     }

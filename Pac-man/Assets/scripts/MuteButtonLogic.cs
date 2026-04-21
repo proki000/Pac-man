@@ -18,12 +18,13 @@ public class MuteButtonLogic : MonoBehaviour
     {
         // saves the index to player preferences
         PlayerPrefs.SetInt(prefName, currentIconIndex);
+        GameSettings.SetMasterVolume(currentIconIndex / (float)(soundIcons.Length - 1));
     }
 
     void LoadPreference()
     {
         // loads the index from player preferences
-        currentIconIndex = PlayerPrefs.GetInt(prefName);
+        currentIconIndex = Mathf.RoundToInt(GameSettings.MasterVolume * (soundIcons.Length - 1));
     }
 
     void UpdateVolume()
@@ -34,7 +35,7 @@ public class MuteButtonLogic : MonoBehaviour
             soundIcons[i].enabled = (i == currentIconIndex);
         }
         // volume(0) = 0, volume(soundIcons.Length - 1) = 1
-        AudioListener.volume = currentIconIndex / (float)(soundIcons.Length - 1);  
+        AudioListener.volume = currentIconIndex / (float)(soundIcons.Length - 1);
 
     }
 
@@ -49,6 +50,7 @@ public class MuteButtonLogic : MonoBehaviour
 
     void Start()
     {
+        GameSettings.Load();
         // sets the max volume if player preferences aren't set
         if (!PlayerPrefs.HasKey(prefName))
         {

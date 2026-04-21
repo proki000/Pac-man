@@ -1,5 +1,35 @@
 ![gameplay](game-preview.png)
 
+## Settings UI copy
+
+This copy keeps Classic mode at the original Pac-man values and adds a persistent settings bar on top of the game. Press `SETTINGS` in the bar, or press `F1`, to open the full panel.
+
+Added settings include play modes, game speed, Pac-man speed, ghost speed, frightened duration, starting lives, invincibility, master volume, touch D-pad, FPS display, VSync, target FPS, fullscreen, quality, window size, UI scale, reduced flashing, and color assist.
+
+Play modes:
+
+- Classic - original behavior and default values.
+- Chill - slower game pace, slightly kinder ghosts, longer frightened time.
+- Turbo - faster arcade pace.
+- Nightmare - faster ghosts, shorter frightened time, fewer lives.
+- Practice - slower ghosts, more lives, invincibility.
+- Zen - relaxed speed and long frightened windows.
+
+## Build APK and Windows
+
+Open `Pac-man` in Unity `2021.3.24f1`, or run the local batch build script:
+
+```powershell
+cd Pac-man
+.\build.ps1 -Target Windows
+.\build.ps1 -Target Android
+.\build.ps1 -Target All
+```
+
+Outputs are written to `Pac-man/Builds/Windows/PacManSettings/PacManSettings.exe` and `Pac-man/Builds/Android/PacManSettings.apk`.
+
+The repo also includes `.github/workflows/unity-builds.yml` for GitHub Actions builds. Add Unity license secrets (`UNITY_LICENSE`, and if needed `UNITY_EMAIL` / `UNITY_PASSWORD`) and run the workflow to publish Windows and Android artifacts.
+
 ## How to play
 
 - Windows: [download](https://github.com/Couleslaw/Pac-man/releases/latest) the zip file, extract it and run the `.exe` file.

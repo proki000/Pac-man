@@ -71,7 +71,7 @@ public class GhostAnimator : MonoBehaviour
         // if the ghost is frightened
         if (ghost.ghostMode == GhostMove.GhostMode.Fright)
         {
-            if (ghostLogic.TimeUntilFrightModeEnd() <= FlashAnimationDuration())  // if the fright mode is about to end
+            if (!GameSettings.ReduceFlashing && ghostLogic.TimeUntilFrightModeEnd() <= FlashAnimationDuration())  // if the fright mode is about to end
                 ChangeAnimationState(frightFlash);  // play the flash animation
             else
                 ChangeAnimationState(frightNormal); // play the fright animation
